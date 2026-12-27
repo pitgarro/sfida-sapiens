@@ -1,0 +1,1721 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Sfida Sapiens</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#0b1026" />
+    <link rel="apple-touch-icon" href="icona-192.png" />
+    <meta
+      name="claude:search"
+      content="Gioco a quiz in italiano su tanti argomenti, con 60 livelli, tre minigiochi e sfide a squadre 2 contro 2 o 3 contro 3 sullo stesso telefono."
+    />
+    <style>
+      :root {
+        box-sizing: border-box;
+        padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+        --bg: #f4f1ff;
+        --card: #fff;
+        --fg: #1d1640;
+        --ac: #5b3df5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #130f26;
+          --card: #241d45;
+          --fg: #f1eeff;
+          --ac: #8e78ff;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #130f26;
+        --card: #241d45;
+        --fg: #f1eeff;
+        --ac: #8e78ff;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          17px system-ui,
+          sans-serif;
+        text-align: center;
+      }
+      main {
+        max-width: 420px;
+        margin: auto;
+        padding: 16px;
+      }
+      button {
+        font-weight: 700;
+        font-family: inherit;
+        font-size: 17px;
+        border: 0;
+        border-radius: 14px;
+        padding: 14px;
+        margin: 6px 0;
+        width: 100%;
+        background: var(--card);
+        color: var(--fg);
+        box-shadow: 0 2px 6px #0002;
+      }
+      .p {
+        background: var(--ac);
+        color: #fff;
+      }
+      .ok {
+        background: #1f9d55;
+        color: #fff;
+      }
+      .no {
+        background: #d64545;
+        color: #fff;
+      }
+      .n {
+        display: block;
+        position: relative;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        margin: 0 auto;
+        padding: 0;
+        color: #fff;
+        font-weight: 800;
+        font-size: 22px;
+        border: 4px solid #fff;
+        box-shadow: 0 6px 0 #0003;
+      }
+      .n + .n {
+        margin-top: 30px;
+      }
+      .n + .n::before {
+        content: "• •";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -30px;
+        color: var(--ac);
+        font-size: 14px;
+      }
+      .n small {
+        position: absolute;
+        left: -10px;
+        right: -10px;
+        bottom: -8px;
+        color: #ffd21f;
+        font-size: 15px;
+        text-shadow: 0 1px 2px #000;
+      }
+      .c0 {
+        background: #e5484d;
+      }
+      .c1 {
+        background: #f59e0b;
+      }
+      .c2 {
+        background: #16a34a;
+      }
+      .c3 {
+        background: #0ea5e9;
+      }
+      .c4 {
+        background: #9333ea;
+      }
+      .cur {
+        animation: bo 1s infinite alternate;
+        font-size: 34px;
+      }
+      @keyframes bo {
+        to {
+          scale: 1.15;
+        }
+      }
+      .z {
+        margin: 28px 0 22px;
+        padding: 10px;
+        border-radius: 14px;
+        color: #fff;
+        font-weight: 700;
+      }
+      .z0 {
+        background: #16803c;
+      }
+      .z1 {
+        background: #0284c7;
+      }
+      .z2 {
+        background: #c2760c;
+      }
+      .z3 {
+        background: #475569;
+      }
+      .z4 {
+        background: #b91c1c;
+      }
+      .z5 {
+        background: #4c1d95;
+      }
+      .bar {
+        height: 12px;
+        border-radius: 9px;
+        background: #8883;
+        overflow: hidden;
+        margin: 10px 0;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, #f59e0b, #16a34a);
+      }
+      .owl {
+        font-size: 80px;
+        animation: bo 1.2s infinite alternate;
+      }
+      h2 {
+        text-wrap: balance;
+      }
+      :root:root {
+        --bg: #4c1d95;
+        --fg: #fff;
+        --card: #fff;
+        --ac: #ffd21f;
+      }
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(#ffffff26 3px, transparent 4px) 0 0/44px 44px,
+          linear-gradient(160deg, #6d28d9, #2563eb 55%, #be185d) fixed;
+        color: #fff;
+        text-shadow: 0 1px 3px #0006;
+      }
+      button {
+        color: #1d1640;
+        text-shadow: none;
+        box-shadow: 0 7px 0 #0005;
+        margin: 8px 0 12px;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition:
+          transform 0.07s,
+          box-shadow 0.07s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:not(:disabled):active {
+        transform: translateY(6px);
+        box-shadow: 0 1px 0 #0005;
+      }
+      button:disabled {
+        opacity: 0.6;
+      }
+      button.p {
+        background: linear-gradient(#ffe45c, #ffb300);
+        color: #3b1d00;
+        font-size: 21px;
+      }
+      button.ok {
+        background: #15803d;
+        color: #fff;
+      }
+      button.no {
+        background: #c62828;
+        color: #fff;
+      }
+      .n {
+        color: #fff;
+        margin: 0 auto;
+      }
+      .n + .n {
+        margin-top: 30px;
+      }
+      button.n:not(:disabled):active {
+        translate: 0 5px;
+      }
+      button:disabled {
+        opacity: 0.45;
+      }
+      .ok:disabled,
+      .no:disabled {
+        opacity: 1;
+      }
+      .hab {
+        position: relative;
+        height: 2090px;
+        border-radius: 24px;
+        overflow: hidden;
+        margin: 14px 0;
+      }
+      .hab > b {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 2;
+        background: #0009;
+        border-radius: 20px;
+        padding: 6px 14px;
+      }
+      .hab svg.via {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        margin-left: -160px;
+      }
+      .hab span {
+        position: absolute;
+        font-size: 46px;
+      }
+      .hab button.n {
+        position: absolute;
+        margin: 0;
+      }
+      .hab .n + .n::before {
+        content: none;
+      }
+      .hab button.n:disabled {
+        opacity: 1;
+        filter: saturate(0.8) brightness(0.9);
+      }
+      .hero {
+        height: 52vh;
+        min-height: 300px;
+        margin: -16px -16px 14px;
+        background: url(home.jpg) center 60% / cover;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: 24px;
+        border-radius: 0 0 32px 32px;
+      }
+      .hero h1 {
+        margin: 0;
+        font:
+          900 52px/1 Georgia,
+          serif;
+        letter-spacing: 3px;
+        color: #ffe7a8;
+        text-shadow: 0 4px 12px #000a;
+      }
+      .hero p {
+        margin: 8px;
+      }
+      .stat {
+        display: flex;
+        gap: 8px;
+      }
+      .stat div {
+        flex: 1;
+        background: #0005;
+        border-radius: 14px;
+        padding: 8px;
+        font-size: 13px;
+      }
+      .stat b {
+        display: block;
+        font-size: 22px;
+        color: #ffd21f;
+      }
+      .hab img.an {
+        position: absolute;
+        pointer-events: none;
+        filter: drop-shadow(6px 8px 5px #0009);
+      }
+      .hero {
+        position: relative;
+        height: 60vh;
+        min-height: 430px;
+      }
+      .hero img {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 58%;
+        filter: drop-shadow(0 0 12px #0008);
+      }
+      .hab button.n {
+        font-size: 30px;
+        font-weight: 900;
+        text-shadow: 0 2px 4px #000a;
+      }
+      body {
+        background: linear-gradient(170deg, #0b1026, #1c2448 55%, #2a1f3d) fixed;
+      }
+      .walker {
+        position: absolute;
+        z-index: 3;
+        pointer-events: none;
+        filter: drop-shadow(0 0 3px #ffe7a8) drop-shadow(4px 6px 3px #000a);
+      }
+      .walker.vai .a1 {
+        animation: passo 0.6s ease-in-out infinite alternate;
+      }
+      .walker.vai .a2 {
+        animation: passo 0.6s ease-in-out infinite alternate-reverse;
+      }
+      .walker.vai svg {
+        translate: 0 -1px;
+      }
+      @keyframes passo {
+        from {
+          transform: rotate(30deg);
+        }
+        to {
+          transform: rotate(-30deg);
+        }
+      }
+      .hab button.n {
+        border: 0;
+        box-shadow:
+          inset -5px -7px 12px #0006,
+          5px 9px 8px #0009;
+      }
+      .hab button.n i {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        margin: auto;
+        border-radius: 50%;
+        background: #fbf7ea;
+        color: #111;
+        font:
+          900 21px Arial,
+          sans-serif;
+        font-style: normal;
+        text-shadow: none;
+      }
+      .hab button.n::after {
+        content: "";
+        position: absolute;
+        left: 13px;
+        top: 6px;
+        width: 22px;
+        height: 12px;
+        border-radius: 50%;
+        background: linear-gradient(#ffffffd9, #fff0);
+        rotate: -30deg;
+        pointer-events: none;
+      }
+      main {
+        padding-bottom: 100px;
+      }
+      nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9;
+        display: flex;
+        background: #0b1026;
+        border-top: 2px solid #ffffff22;
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      }
+      nav[hidden] {
+        display: none;
+      }
+      nav button {
+        flex: 1;
+        margin: 0;
+        padding: 6px 0;
+        background: none;
+        color: #fff;
+        box-shadow: none;
+        font-size: 11px;
+        border-radius: 12px;
+      }
+      nav button b {
+        display: block;
+        font-size: 24px;
+      }
+      nav button.on {
+        background: #ffffff22;
+        color: #ffd21f;
+      }
+      .r {
+        display: flex;
+        justify-content: space-between;
+        background: #0005;
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin: 8px 0;
+      }
+      .walker {
+        width: 46px;
+        height: 105px;
+        margin-top: -22px;
+        display: flex;
+        justify-content: center;
+      }
+      .walker img {
+        height: 105px;
+        flex: none;
+        transform-origin: bottom;
+      }
+      .walker.vai img {
+        animation: salta 0.3s ease-in-out infinite alternate;
+      }
+      @keyframes salta {
+        to {
+          translate: 0 -7px;
+        }
+      }
+      .hab button.n {
+        width: 54px;
+        height: 54px;
+        border: 0;
+      }
+      .hab button.n i {
+        width: 30px;
+        height: 30px;
+        font-size: 17px;
+      }
+      .hab button.n::after {
+        left: 10px;
+        top: 5px;
+        width: 17px;
+        height: 9px;
+      }
+      .hab button.n em {
+        position: absolute;
+        top: calc(100% + 9px);
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        background: radial-gradient(
+          ellipse closest-side,
+          #fbf7eae6 40%,
+          #fbf7ea99 70%,
+          #fbf7ea00
+        );
+        color: #111;
+        padding: 5px 16px;
+        font:
+          900 13px Arial,
+          sans-serif;
+        text-shadow: 0 0 4px #fbf7ea;
+        pointer-events: none;
+      }
+      .hab button.n small {
+        top: -13px;
+        bottom: auto;
+        left: -6px;
+        right: -6px;
+        display: flex;
+        justify-content: center;
+        gap: 2px;
+        line-height: 1;
+        pointer-events: none;
+      }
+      .hab button.n u {
+        text-decoration: none;
+        font-size: 19px;
+        color: #6b7280;
+        text-shadow:
+          0 0 2px #000,
+          0 1px 2px #000;
+      }
+      .hab button.n u:nth-child(1) {
+        translate: 0 3px;
+        rotate: -20deg;
+      }
+      .hab button.n u:nth-child(2) {
+        translate: 0 -5px;
+      }
+      .hab button.n u:nth-child(3) {
+        translate: 0 3px;
+        rotate: 20deg;
+      }
+      .hab button.n u.si {
+        color: #ffd21f;
+      }
+      .hab {
+        overflow: clip;
+      }
+      .bgz {
+        position: sticky;
+        top: 0;
+        height: min(100vh, 970px);
+        margin-bottom: calc(-1 * min(100vh, 970px));
+        background: center/cover;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="m"></main>
+    <script>
+      const IMG = {
+        "astronauta.webp": "astronauta.webp",
+        "cammello.webp": "cammello.webp",
+        "cervo.webp": "cervo.webp",
+        "granchio.webp": "granchio.webp",
+        "professore.webp": "professore.webp",
+        "salamandra.webp": "salamandra.webp",
+        "sfondo0.jpg": "sfondo0.jpg",
+        "sfondo1.jpg": "sfondo1.jpg",
+        "sfondo2.jpg": "sfondo2.jpg",
+        "sfondo3.jpg": "sfondo3.jpg",
+        "sfondo4.jpg": "sfondo4.jpg",
+        "sfondo5.jpg": "sfondo5.jpg",
+        "skin0.webp": "skin0.webp",
+        "skin1.webp": "skin1.webp",
+        "skin2.webp": "skin2.webp",
+        "skin3.webp": "skin3.webp",
+        "stambecco.webp": "stambecco.webp",
+      };
+
+      // domanda, risposta giusta, 3 errate
+      const Q = `Quanti giocatori ha in campo una squadra di calcio?|11|10|9|12
+Quanti giocatori ha in campo una squadra di pallavolo?|6|5|7|8
+Quanti giocatori ha in campo una squadra di basket?|5|6|7|4
+In quale sport si usa il volano?|Badminton|Squash|Tennis|Padel
+Ogni quanti anni si tengono le Olimpiadi estive?|4|2|3|5
+Chi ha vinto i Mondiali di calcio 2006?|Italia|Francia|Germania|Brasile
+Chi ha vinto i Mondiali di calcio 2022?|Argentina|Francia|Croazia|Marocco
+Quanto è lunga circa una maratona?|42 km|21 km|30 km|50 km
+In quale sport si fa uno “slam dunk”?|Basket|Tennis|Golf|Rugby
+Quale paese ha vinto più Mondiali di calcio maschili?|Brasile|Italia|Germania|Argentina
+Qual è la capitale dell’Australia?|Canberra|Sydney|Melbourne|Perth
+Chi ha dipinto la Gioconda?|Leonardo da Vinci|Raffaello|Michelangelo|Caravaggio
+Chi ha scritto la Divina Commedia?|Dante|Petrarca|Boccaccio|Manzoni
+Chi ha scritto I promessi sposi?|Manzoni|Verga|Leopardi|Foscolo
+Qual è il pianeta più grande del Sistema solare?|Giove|Saturno|Nettuno|Terra
+Qual è il simbolo chimico dell’oro?|Au|Ag|Or|Fe
+Qual è l’oceano più grande?|Pacifico|Atlantico|Indiano|Artico
+Qual è il fiume più lungo d’Italia?|Po|Adige|Tevere|Arno
+Quanti sono i lati di un esagono?|6|5|7|8
+Chi ha composto “Le quattro stagioni”?|Vivaldi|Verdi|Mozart|Bach
+In quale città si trova il Colosseo?|Roma|Atene|Verona|Napoli
+Qual è la montagna più alta sul livello del mare?|Everest|K2|Monte Bianco|Kilimangiaro
+Quale gas assorbono le piante nella fotosintesi?|Anidride carbonica|Ossigeno|Azoto|Idrogeno
+Qual è la capitale del Canada?|Ottawa|Toronto|Montréal|Vancouver
+Quante ossa ha di norma un adulto?|206|186|226|300
+Qual è l’organo più esteso del corpo umano?|Pelle|Fegato|Polmoni|Intestino
+Quale animale terrestre è il più veloce?|Ghepardo|Leone|Gazzella|Cavallo
+Quante zampe ha un ragno?|8|6|10|12
+Qual è il mammifero più grande?|Balenottera azzurra|Elefante|Giraffa|Capodoglio
+Da quale cereale si ricava tradizionalmente il sakè?|Riso|Orzo|Mais|Grano
+Qual è l’ingrediente principale del guacamole?|Avocado|Zucchina|Piselli|Peperone
+Da quale città viene la pizza margherita?|Napoli|Roma|Milano|Palermo
+Qual è la capitale del Giappone?|Tokyo|Kyoto|Osaka|Seul
+Qual è la capitale del Brasile?|Brasilia|Rio de Janeiro|San Paolo|Salvador
+In quale continente si trova l’Egitto, per la maggior parte?|Africa|Asia|Europa|Oceania
+Quante regioni ha l’Italia?|20|18|19|22
+Qual è il lago più grande d’Italia?|Garda|Maggiore|Como|Trasimeno
+Quale pianeta è chiamato il pianeta rosso?|Marte|Venere|Giove|Mercurio
+Qual è la formula dell’acqua?|H2O|CO2|O2|H2O2
+Chi formulò la teoria della relatività?|Einstein|Newton|Galileo|Bohr
+Che cosa significa la sigla “CPU”?|Processore centrale|Memoria permanente|Scheda grafica|Alimentatore
+Quanti bit ci sono in un byte?|8|4|16|10
+Chi ha scolpito il David di Firenze del 1504?|Michelangelo|Donatello|Bernini|Canova
+Chi ha dipinto “La notte stellata”?|Van Gogh|Monet|Picasso|Munch
+Chi ha scritto “Romeo e Giulietta”?|Shakespeare|Goethe|Molière|Cervantes
+Chi ha composto l’opera “Aida”?|Verdi|Puccini|Rossini|Bellini
+Quante corde ha di norma un violino?|4|5|6|3
+Qual è il numero primo più piccolo?|2|1|3|0
+Quanto fa 7 × 8?|56|54|48|64
+Quanti gradi misura la somma degli angoli di un triangolo piano?|180|90|270|360
+Nella mitologia greca, chi è il re degli dèi?|Zeus|Ade|Apollo|Ares
+Qual è la moneta del Regno Unito?|Sterlina|Euro|Dollaro|Franco
+Quanti minuti ci sono in un giorno?|1440|1240|1600|3600
+Quale vitamina produce la pelle con il sole?|Vitamina D|Vitamina C|Vitamina A|Vitamina K`
+        .split("\n")
+        .map((r) => r.split("|"));
+      const V = `Nel tennis il punteggio “love” significa zero|1
+Il Tour de France è una gara di ciclismo|1
+Nel calcio il portiere può usare le mani in tutto il campo|0
+Il Sole è una stella|1
+La balena è un pesce|0
+La capitale della Spagna è Barcellona|0
+L’acqua pura bolle a 100 °C al livello del mare|1
+Il rugby si gioca con una palla ovale|1
+La Grande Muraglia si trova in Giappone|0
+Nel golf vince di norma chi fa meno colpi|1
+Il diamante è fatto di carbonio|1
+Un triangolo può avere due angoli retti, sul piano|0
+I pipistrelli sono mammiferi|1
+I funghi sono piante|0
+Venezia è costruita su isole di una laguna|1
+La luce viaggia più veloce del suono|1
+L’Australia è anche un continente|1
+Il Nilo sfocia nel Mar Rosso|0
+Gli squali sono mammiferi|0
+Il miele è prodotto dalle api|1`
+        .split("\n")
+        .map((r) => r.split("|"));
+      const T = [
+        ["Nascita di Roma secondo la tradizione", -753],
+        ["Invenzione della stampa di Gutenberg (circa)", 1450],
+        ["Inizio della Prima guerra mondiale", 1914],
+        ["Inizio della Seconda guerra mondiale", 1939],
+        ["Primo iPhone", 2007],
+        ["Caduta dell’Impero romano d’Occidente", 476],
+        ["Scoperta dell’America", 1492],
+        ["Rivoluzione francese", 1789],
+        ["Unità d’Italia", 1861],
+        ["Prime Olimpiadi moderne", 1896],
+        ["Primo Mondiale di calcio", 1930],
+        ["Nascita della Repubblica Italiana", 1946],
+        ["Primo uomo sulla Luna", 1969],
+        ["Caduta del muro di Berlino", 1989],
+        ["Introduzione delle banconote in euro", 2002],
+      ];
+      const mix = (a) =>
+        a
+          .map((x) => [Math.random(), x])
+          .sort((a, b) => a[0] - b[0])
+          .map((x) => x[1]);
+      let max = 1,
+        stars = {};
+      try {
+        const s = JSON.parse(localStorage.sfida);
+        max = s.max;
+        stars = s.stars;
+      } catch (e) {}
+      const save = () => {
+        try {
+          localStorage.sfida = JSON.stringify({ max, stars });
+        } catch (e) {}
+      };
+      let G, tm;
+      function show(h) {
+        clearInterval(tm);
+        m.innerHTML = h;
+        const v = document.getElementById("nv");
+        if (v) v.hidden = true;
+        scrollTo(0, 0);
+      }
+      function btn(t, f, c) {
+        const b = document.createElement("button");
+        b.textContent = t;
+        b.className = c || "";
+        b.onclick = f;
+        m.append(b);
+        return b;
+      }
+      const names = [
+        "Quiz",
+        "Vero o falso",
+        "Cosa è successo prima?",
+        "Indovina la data",
+      ];
+      function home() {
+        const tot = Object.values(stars).reduce((x, y) => x + y, 0),
+          fatti = Object.keys(stars).length;
+        show(`<div class="hero"><h1>SFIDA<br>SAPIENS</h1><p>Il viaggio di chi vuole sapere</p><img src="${IMG["professore.webp"]}" alt="Il professore"></div>
+<div class="stat"><div><b>${max}</b>Livello</div><div><b>★ ${tot + (X2.bonus || 0)}</b>Stelle totali</div><div><b>${fatti}/60</b>Completati</div></div>
+<div class="bar"><i style="width:${fatti / 0.6}%"></i></div>`);
+        btn("GIOCA · Livello " + max, () => level(max), "p");
+        btn("Il tuo percorso", map);
+        const oggi = new Date().toDateString();
+        const dom = new Date().getDay() == 0;
+        if (X2.g !== oggi)
+          btn(
+            dom
+              ? "👑 Domenica d’oro: 1 salto, 3 aiuti e ★ 10"
+              : "🎁 Premio del giorno: ★ 3",
+            () => {
+              X2.g = oggi;
+              if (dom) {
+                X2.it.salta++;
+                X2.it.aiuto += 3;
+              }
+              X2.bonus = (X2.bonus || 0) + (dom ? 10 : 3);
+              save2();
+              festa();
+              home();
+            },
+            dom ? "p" : "",
+          );
+        tab(0);
+      }
+      function map() {
+        show('<h2>Il tuo percorso</h2><div id="g"></div>');
+        // nome, sfondo, colore del sentiero, decorazioni
+        const zone = [
+          ["Bosco", "linear-gradient(#14532d,#1f7a3d)", "#c89b63"],
+          [
+            "Spiaggia",
+            "linear-gradient(90deg,#f6d98b 0 78%,#fff 78% 80%,#22b8d8 80%)",
+            "#d9a85c",
+          ],
+          [
+            "Deserto",
+            "radial-gradient(ellipse at 20% 30%,#f7b955 30%,#0000 31%) 0 0/100% 330px,#e8913a",
+            "#fbe0a6",
+          ],
+          [
+            "Montagna",
+            "conic-gradient(from 150deg at 50% 25%,#64748b 60deg,#0000 0) 0 0/190px 210px,#a9c9e8",
+            "#f8fafc",
+          ],
+          [
+            "Vulcano",
+            "radial-gradient(circle,#ff7a18 4px,#0000 9px) 0 0/90px 130px,linear-gradient(#3b0d0d,#7f1d1d)",
+            "#ffb020",
+          ],
+          [
+            "Spazio",
+            "radial-gradient(#fff 1px,#0000 2px) 0 0/37px 41px,radial-gradient(#fff 1px,#0000 2px) 19px 23px/61px 53px,#10082e",
+            "#a78bfa",
+          ],
+        ];
+        const X = (i) => Math.round(Math.sin(i * 0.9) * 100);
+        zone.forEach(([nome, bg, col], z) => {
+          const s = document.createElement("div");
+          s.className = "hab";
+          s.style.background = bg;
+          let d = "";
+          for (let j = 0; j < 10; j++) {
+            const x = 160 + Math.sin((z * 10 + j + 1) * 0.9) * 100,
+              y = 170 + j * 205,
+              px = 160 + Math.sin((z * 10 + j) * 0.9) * 100;
+            d += j
+              ? ` C${px} ${y - 102} ${x} ${y - 102} ${x} ${y}`
+              : `M${x} 60L${x} ${y}`;
+          }
+          const tratto = (c, w, extra = "") =>
+            `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+          s.innerHTML = `<b>${nome}${stelle() < 18 * z ? " · 🔒 ★ " + 18 * z : ""}</b><div class="bgz" style="background-image:url(${IMG["sfondo" + z + ".jpg"]})"></div>`;
+          for (let j = 0; j < 10; j++) {
+            const i = z * 10 + j + 1,
+              x = X(i);
+            const c = document.createElement("button");
+            c.className = "n" + (i == max ? " cur" : "");
+            const t = (130 + (i - 1) * 5) % 360;
+            c.style.background = `radial-gradient(circle at 35% 30%,hsl(${t} 85% 60%),hsl(${t} 85% 38%) 55%,hsl(${t} 80% 16%))`;
+            c.style.left = `calc(50% + ${x - 27}px)`;
+            c.style.top = 143 + j * 205 + "px";
+            c.innerHTML =
+              "<i>" +
+              (i % 10 == 7 ? animale(i)[1] : i) +
+              "</i><small>" +
+              [0, 1, 2]
+                .map(
+                  (s) =>
+                    "<u" +
+                    (s < (stars[i] || 0) ? ' class="si"' : "") +
+                    ">★</u>",
+                )
+                .join("") +
+              "</small>" +
+              "<em>Livello " +
+              (i % 10 == 7 ? animale(i)[0] : i) +
+              "</em>";
+            c.setAttribute("aria-label", "Livello " + i);
+            c.disabled = i > max || chiuso(i);
+            c.onclick = () => level(i);
+            s.append(c);
+          }
+          const an = ["", "", "", "", "", "astronauta"][z];
+          if (an) {
+            const rows = [...Array(10).keys()].sort(
+              (p, q) =>
+                Math.abs(X(z * 10 + q + 1)) - Math.abs(X(z * 10 + p + 1)),
+            );
+            const scelte = [
+              rows[0],
+              rows.find((j) => Math.abs(j - rows[0]) > 3),
+            ];
+            scelte.forEach((j) => {
+              const im = document.createElement("img");
+              im.src = IMG[an + ".webp"];
+              im.alt = an;
+              im.className = "an";
+              const sx = X(z * 10 + j + 1) > 0;
+              im.style.width =
+                (an == "granchio" || an == "salamandra"
+                  ? 85
+                  : an == "astronauta"
+                    ? 85
+                    : 120) + "px";
+              im.style.top = 120 + j * 205 + "px";
+              im.style[sx ? "left" : "right"] = "4px";
+              if (sx !== (an == "salamandra"))
+                im.style.transform = "scaleX(-1)";
+              s.append(im);
+            });
+          }
+          g.append(s);
+        });
+        btn("← Indietro", home);
+        tab(0);
+        g.querySelector(".cur").scrollIntoView({ block: "center" });
+        walk();
+      }
+      let pos = 1;
+      try {
+        pos = +localStorage.sfidaPos || 1;
+      } catch (e) {}
+      function walk() {
+        const z = Math.floor((max - 1) / 10),
+          s = g.querySelectorAll(".hab")[z],
+          fine = (max - 1) % 10;
+        let da =
+          pos < max
+            ? Math.floor((pos - 1) / 10) == z
+              ? (pos - 1) % 10
+              : fine - 0.9
+            : fine;
+        const w = document.createElement("div");
+        w.className = "walker";
+        // ragazzo con zaino: gambe e braccia si muovono
+        const arto = (c, x, y, len, col, sp) =>
+          `<g class="${c}" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y}v${len}" stroke="${col}" stroke-width="${sp}" stroke-linecap="round"/></g>`;
+        w.innerHTML = `<svg viewBox="0 0 40 72" width="46" height="83">${arto("a2", 20, 27, 17, "#8f3d22", 6)}${arto("a2", 20, 44, 23, "#1d2a44", 8)}
+<rect x="7" y="24" width="10" height="19" rx="4" fill="#5b4a2f"/><rect x="13" y="23" width="14" height="23" rx="6" fill="#c2552d"/>
+${arto("a1", 20, 44, 23, "#2f4268", 8)}${arto("a1", 20, 27, 17, "#d96a3d", 6)}
+<circle cx="21" cy="13" r="9" fill="#e3b08a"/><path d="M12 14Q10 2 22 3Q32 3 31 12Q22 8 17 11L16 18Z" fill="#3a2416"/></svg>`;
+        w.innerHTML = veste(w.innerHTML);
+        s.append(w);
+        const metti = (j) => {
+          const X0 = (i) => Math.sin((z * 10 + i + 1) * 0.9) * 100,
+            a = Math.floor(j),
+            x = X0(a) + (X0(Math.ceil(j)) - X0(a)) * (j - a);
+          w.style.left = `calc(50% + ${x - 23}px)`;
+          w.style.top = 170 + j * 205 - 110 + "px";
+        };
+        metti(da);
+        const d0 = da,
+          t0 = performance.now() + 500,
+          dur = Math.min(1800 * (fine - d0), 4000);
+        if (d0 < fine) {
+          const passo = (t) => {
+            if (!w.isConnected) return;
+            const k = Math.min(Math.max((t - t0) / dur, 0), 1),
+              j = d0 + (fine - d0) * k;
+            metti(j);
+            w.classList.toggle("vai", k > 0 && k < 1);
+            w.firstChild.style.transform =
+              Math.sin((z * 10 + Math.ceil(j) + 1) * 0.9) <
+              Math.sin((z * 10 + Math.floor(j) + 1) * 0.9)
+                ? "scaleX(-1)"
+                : "";
+            if (k < 1) requestAnimationFrame(passo);
+            else {
+              pos = max;
+              try {
+                localStorage.sfidaPos = pos;
+              } catch (e) {}
+            }
+          };
+          requestAnimationFrame(passo);
+        }
+      }
+      const P = (t) => t.split("\n").map((r) => r.split("|"));
+      const QM =
+        P(`Qual è la capitale della Turchia?|Ankara|Istanbul|Smirne|Antalya
+Chi ha dipinto “Guernica”?|Picasso|Dalí|Miró|Goya
+Qual è il simbolo chimico del ferro?|Fe|Fr|F|Ir
+In che anno è affondato il Titanic?|1912|1905|1918|1923
+Qual è la capitale della Norvegia?|Oslo|Bergen|Stoccolma|Helsinki
+Chi ha scritto “Il nome della rosa”?|Umberto Eco|Italo Calvino|Primo Levi|Alberto Moravia
+Quanti giocatori ha in campo una squadra di pallanuoto?|7|6|8|9
+Qual è il deserto caldo più grande?|Sahara|Gobi|Kalahari|Atacama
+Chi scoprì la penicillina?|Fleming|Pasteur|Koch|Sabin
+Quale pianeta ha il giorno più lungo?|Venere|Marte|Giove|Mercurio
+In quale città si trova il Prado?|Madrid|Barcellona|Lisbona|Siviglia
+Quanti cuori ha un polpo?|3|1|2|4
+Chi ha composto “La traviata”?|Verdi|Puccini|Donizetti|Rossini
+Qual è la radice quadrata di 144?|12|14|11|16
+Quale fiume attraversa Londra?|Tamigi|Senna|Mersey|Danubio
+Ogni quanti anni ci sono i Mondiali di calcio?|4|2|3|5`);
+      const QH =
+        P(`Qual è la capitale della Mongolia?|Ulan Bator|Astana|Biškek|Taškent
+In che anno cadde Costantinopoli?|1453|1492|1204|1389
+Qual è il simbolo chimico del potassio?|K|P|Po|Pt
+Chi ha scritto “Delitto e castigo”?|Dostoevskij|Tolstoj|Čechov|Gogol
+Qual è il lago più profondo del mondo?|Bajkal|Tanganica|Superiore|Vittoria
+Chi ha dipinto “La ronda di notte”?|Rembrandt|Vermeer|Rubens|Velázquez
+Quale elemento ha numero atomico 6?|Carbonio|Azoto|Ossigeno|Boro
+Dove si tennero le Olimpiadi estive del 1960?|Roma|Tokyo|Melbourne|Helsinki
+Qual è la capitale della Nuova Zelanda?|Wellington|Auckland|Christchurch|Hamilton
+Chi fu il primo imperatore romano?|Augusto|Giulio Cesare|Nerone|Tiberio
+Quante sono le lune di Marte?|2|0|1|4
+Chi ha scritto “Don Chisciotte”?|Cervantes|Lope de Vega|Quevedo|Calderón
+Qual è l’osso più lungo del corpo umano?|Femore|Tibia|Omero|Perone
+In quale anno si firmò il Trattato di Roma?|1957|1946|1968|1992
+Quale stretto separa Europa e Africa?|Gibilterra|Bosforo|Messina|Hormuz
+Quanto fa 17 × 6?|102|96|112|108`);
+      const VM = P(`Il Monte Bianco è più alto del Monte Rosa|1
+L’Islanda fa parte dell’Unione europea|0
+Il suono si propaga nel vuoto|0
+Plutone è classificato come pianeta nano|1
+Il Portogallo si affaccia sul Mediterraneo|0
+L’ornitorinco è un mammifero che depone uova|1
+Marco Polo era genovese|0
+Il mercurio è liquido a temperatura ambiente|1
+Il numero 51 è primo|0
+La Finlandia confina con la Russia|1`);
+      function deck(k) {
+        const n = G.n;
+        return mix(
+          k == 0
+            ? n <= 20
+              ? Q
+              : n <= 40
+                ? QM
+                : QH
+            : k == 1
+              ? n <= 30
+                ? V
+                : VM
+              : T,
+        );
+      }
+      let ac;
+      function nota(f, q = 0, d = 0.15) {
+        if (X2.muto) return;
+        try {
+          ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+          ac.resume();
+          const o = ac.createOscillator(),
+            v = ac.createGain(),
+            t = ac.currentTime + q;
+          o.frequency.value = f;
+          v.gain.setValueAtTime(0.15, t);
+          v.gain.exponentialRampToValueAtTime(0.001, t + d);
+          o.connect(v);
+          v.connect(ac.destination);
+          o.start(t);
+          o.stop(t + d);
+        } catch (e) {}
+      }
+      const suono = (ok) => {
+        if (ok) {
+          nota(660);
+          nota(990, 0.12);
+        } else nota(180, 0, 0.35);
+      };
+      function festa() {
+        [523, 659, 784, 1047].forEach((f, i) => nota(f, i * 0.12, 0.25));
+        for (let i = 0; i < 28; i++) {
+          const c = document.createElement("span");
+          c.textContent = ["🎉", "⭐", "✨"][i % 3];
+          c.style.cssText = `position:fixed;top:-40px;left:${Math.random() * 95}%;font-size:28px;pointer-events:none;z-index:20`;
+          document.body.append(c);
+          c.animate(
+            [{ translate: "0 0" }, { translate: "0 110vh", rotate: "360deg" }],
+            {
+              duration: 1500 + Math.random() * 1500,
+              delay: Math.random() * 500,
+              fill: "forwards",
+            },
+          ).onfinish = () => c.remove();
+        }
+      }
+      function sfida() {
+        const d = mix([...Q, ...QM]).slice(0, 10),
+          p = [0, 0];
+        let i = 0;
+        const turno = () => {
+          if (i == 10) {
+            show(
+              `<h2>${p[0] == p[1] ? "Pareggio!" : "Vince il Giocatore " + (p[0] > p[1] ? 1 : 2) + "!"}</h2><p>${p[0]} a ${p[1]}</p>`,
+            );
+            festa();
+            btn("Rivincita", sfida, "p");
+            btn("Home", home);
+            return;
+          }
+          show(
+            `<h2>Tocca al Giocatore ${(i % 2) + 1}</h2><p>Passate il telefono</p>`,
+          );
+          btn("Sono pronto", domanda, "p");
+          btn("Esci", amici);
+        };
+        const domanda = () => {
+          const q = d[i];
+          show(`<p>Giocatore ${(i % 2) + 1} · ${p[0]} a ${p[1]}</p><h2></h2>`);
+          m.querySelector("h2").textContent = q[0];
+          let fatto = 0;
+          const bs = mix(q.slice(1)).map((o) =>
+            btn(o, () => {
+              if (fatto) return;
+              fatto = 1;
+              const good = o === q[1];
+              if (good) p[i % 2]++;
+              suono(good);
+              bs.forEach((b) => {
+                b.disabled = true;
+                if (b.textContent === q[1]) b.className = "ok";
+                else if (b.textContent === o) b.className = "no";
+              });
+              i++;
+              btn("Avanti →", turno, "p");
+            }),
+          );
+        };
+        turno();
+      }
+      const L = (t) => t.split(",").map((r) => r.split(":"));
+      const CAP = L(
+        "Francia:Parigi,Spagna:Madrid,Germania:Berlino,Regno Unito:Londra,Portogallo:Lisbona,Grecia:Atene,Russia:Mosca,Cina:Pechino,Egitto:Il Cairo,Argentina:Buenos Aires,Austria:Vienna,Irlanda:Dublino,Stati Uniti:Washington,Svezia:Stoccolma,Polonia:Varsavia,Paesi Bassi:Amsterdam,Belgio:Bruxelles,Danimarca:Copenaghen,Cuba:L’Avana,Messico:Città del Messico,India:Nuova Delhi,Svizzera:Berna,Finlandia:Helsinki,Ungheria:Budapest,Repubblica Ceca:Praga,Perù:Lima,Cile:Santiago,Colombia:Bogotà,Venezuela:Caracas,Marocco:Rabat,Kenya:Nairobi,Thailandia:Bangkok,Corea del Sud:Seul,Iran:Teheran,Iraq:Baghdad,Romania:Bucarest,Bulgaria:Sofia,Croazia:Zagabria,Serbia:Belgrado,Islanda:Reykjavík,Tunisia:Tunisi,Algeria:Algeri,Libano:Beirut,Giordania:Amman,Vietnam:Hanoi,Indonesia:Giacarta,Filippine:Manila,Uruguay:Montevideo,Ecuador:Quito,Etiopia:Addis Abeba,Ghana:Accra,Senegal:Dakar,Angola:Luanda,Nepal:Katmandu,Afghanistan:Kabul,Cambogia:Phnom Penh,Lettonia:Riga,Lituania:Vilnius,Estonia:Tallinn,Slovenia:Lubiana,Slovacchia:Bratislava,Albania:Tirana,Paraguay:Asunción,Giamaica:Kingston,Qatar:Doha,Uganda:Kampala,Zimbabwe:Harare,Zambia:Lusaka,Mozambico:Maputo,Madagascar:Antananarivo",
+      );
+      const DI = (p) =>
+        (({
+          "Stati Uniti": "degli ",
+          "Paesi Bassi": "dei ",
+          Filippine: "delle ",
+          Zimbabwe: "dello ",
+          Zambia: "dello ",
+          Cuba: "di ",
+        })[p] ||
+          (/^[AEIOU]/.test(p)
+            ? "dell’"
+            : "Regno Unito,Portogallo,Belgio,Messico,Perù,Cile,Venezuela,Marocco,Kenya,Libano,Vietnam,Ghana,Senegal,Nepal,Paraguay,Qatar,Mozambico,Madagascar"
+                  .split(",")
+                  .includes(p)
+              ? "del "
+              : "della ")) + p;
+      const OP = L(
+        "Amleto:Shakespeare,L’Odissea:Omero,Pinocchio:Collodi,Il barbiere di Siviglia:Rossini,La Bohème:Puccini,Il flauto magico:Mozart,Il lago dei cigni:Čajkovskij,L’urlo:Munch,La nascita di Venere:Botticelli,L’ultima cena:Leonardo da Vinci,La persistenza della memoria:Dalí,Le ninfee:Monet,Guerra e pace:Tolstoj,I miserabili:Victor Hugo,Il piccolo principe:Saint-Exupéry,Moby Dick:Melville,Orgoglio e pregiudizio:Jane Austen,1984:Orwell,Il Decameron:Boccaccio,Il Canzoniere:Petrarca,I Malavoglia:Verga,Il fu Mattia Pascal:Pirandello,Se questo è un uomo:Primo Levi,Il barone rampante:Italo Calvino,L’infinito:Leopardi,La metamorfosi:Kafka,Il vecchio e il mare:Hemingway,Frankenstein:Mary Shelley,Dracula:Bram Stoker,Oliver Twist:Dickens,Madame Bovary:Flaubert,Il Bolero:Ravel,Norma:Bellini,L’elisir d’amore:Donizetti,La primavera:Botticelli",
+      );
+      const EL = L(
+        "Argento:Ag,Rame:Cu,Sodio:Na,Calcio:Ca,Piombo:Pb,Stagno:Sn,Zinco:Zn,Elio:He,Neon:Ne,Azoto:N,Ossigeno:O,Idrogeno:H,Cloro:Cl,Zolfo:S,Fosforo:P,Magnesio:Mg,Alluminio:Al,Silicio:Si,Uranio:U,Platino:Pt,Iodio:I,Nichel:Ni,Litio:Li,Titanio:Ti,Mercurio:Hg",
+      );
+      T.push(
+        ..."Battaglia di Waterloo:1815,Presa della Bastiglia:1789,Scoperta della penicillina:1928,Crollo di Wall Street:1929,Fine della Seconda guerra mondiale:1945,Fine della Prima guerra mondiale:1918,Rivoluzione russa:1917,Incoronazione di Carlo Magno:800,Magna Carta:1215,Caduta di Costantinopoli:1453,Riforma di Lutero:1517,Dichiarazione d’indipendenza americana:1776,Morte di Napoleone:1821,Primo volo dei fratelli Wright:1903,Affondamento del Titanic:1912,Lancio dello Sputnik:1957,Primo uomo nello spazio:1961,Trattato di Roma:1957,Disastro di Chernobyl:1986,Nascita del World Wide Web (proposta):1989,Trattato di Maastricht:1992,Roma capitale d’Italia:1871,Morte di Giulio Cesare:-44,Eruzione che distrusse Pompei:79,Editto di Milano:313,Prima crociata (inizio):1096,Ritorno di Marco Polo a Venezia:1295,Primo viaggio di Magellano (partenza):1519,Battaglia di Lepanto:1571,Processo a Galileo:1633,Invenzione del telefono di Meucci (prototipo):1871,Spedizione dei Mille:1860,Disfatta di Caporetto:1917,Marcia su Roma:1922,Referendum sul divorzio in Italia:1974,Entrata in vigore della Costituzione italiana:1948,Primo festival di Sanremo:1951,Inizio delle trasmissioni RAI TV:1954,Olimpiadi di Roma:1960,Assassinio di Kennedy:1963,Concerto di Woodstock:1969,Italia campione del mondo in Spagna:1982,Dissoluzione dell’URSS:1991,Nascita di Google:1998,Nascita di Facebook:2004,Nascita di YouTube:2005"
+          .split(",")
+          .map((r) => {
+            const [a, b] = r.split(":");
+            return [a, +b];
+          }),
+      );
+      function pesca(pool, tutto) {
+        let l = pool.filter((q) => !X2.vi[q[0]]);
+        if (!l.length && tutto) l = tutto.filter((q) => !X2.vi[q[0]]);
+        if (!l.length) {
+          (tutto || pool).forEach((q) => delete X2.vi[q[0]]);
+          l = pool;
+        }
+        const q = mix(l)[0];
+        X2.vi[q[0]] = 1;
+        save2();
+        return q;
+      }
+      const altri = (lista, g) =>
+        mix([...new Set(lista.map((x) => x[1]))].filter((x) => x !== g)).slice(
+          0,
+          3,
+        );
+      const gen = (lista, f) =>
+        lista.map(([a, b]) => [f(a), b, ...altri(lista, b)]);
+      const terzo = (a, t) =>
+        a.slice(
+          Math.floor((a.length * t) / 3),
+          Math.floor((a.length * (t + 1)) / 3),
+        );
+      const anno = (y) => (y < 0 ? -y + " a.C." : "" + y);
+      const BAND = [
+        ["Italia", "v", "009246,fff,ce2b37"],
+        ["Francia", "v", "0055a4,fff,ef4135"],
+        ["Irlanda", "v", "169b62,fff,ff883e"],
+        ["Belgio", "v", "000,fae042,ed2939"],
+        ["Romania", "v", "002b7f,fcd116,ce1126"],
+        ["Nigeria", "v", "008751,fff,008751"],
+        ["Germania", "h", "000,d00,ffce00"],
+        ["Paesi Bassi", "h", "ae1c28,fff,21468b"],
+        ["Russia", "h", "fff,0039a6,d52b1e"],
+        ["Ungheria", "h", "cd2a3e,fff,436f4d"],
+        ["Austria", "h", "ed2939,fff,ed2939"],
+        ["Bulgaria", "h", "fff,00966e,d62612"],
+        ["Estonia", "h", "0072ce,000,fff"],
+        ["Lituania", "h", "fdb913,006a44,c1272d"],
+        ["Ucraina", "h", "0057b7,ffd700"],
+        ["Polonia", "h", "fff,dc143c"],
+        ["Svezia", "x", "006aa7,fecc02"],
+        ["Danimarca", "x", "c8102e,fff"],
+        ["Finlandia", "x", "fff,003580"],
+        ["Giappone", "o", "fff,bc002d"],
+      ];
+      function bandiera([nome, tipo, col]) {
+        const c = col.split(",").map((x) => "#" + x),
+          r = (x, y, w, h, f) =>
+            `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`,
+          n = c.length;
+        const g =
+          tipo == "v"
+            ? c.map((f, i) => r((i * 90) / n, 0, 90 / n, 60, f)).join("")
+            : tipo == "h"
+              ? c.map((f, i) => r(0, (i * 60) / n, 90, 60 / n, f)).join("")
+              : r(0, 0, 90, 60, c[0]) +
+                (tipo == "x"
+                  ? r(25, 0, 12, 60, c[1]) + r(0, 24, 90, 12, c[1])
+                  : `<circle cx="45" cy="30" r="18" fill="${c[1]}"/>`);
+        return `<svg viewBox="0 0 90 60" width="220" role="img" aria-label="Bandiera da indovinare" style="border-radius:8px;box-shadow:0 4px 12px #000a">${g}</svg>`;
+      }
+      const F = (t, v) => [t, v, v == "Vero" ? "Falso" : "Vero"];
+      const ANI = [
+        [
+          "Tigre",
+          "🐯",
+          [
+            [
+              "Dove vive soprattutto la tigre siberiana?",
+              "Russia",
+              "India",
+              "Indonesia",
+              "Thailandia",
+            ],
+            F("Ogni tigre ha un disegno di strisce unico", "Vero"),
+            F("Le tigri in genere evitano l’acqua", "Falso"),
+            F("La tigre ha le strisce anche sulla pelle", "Vero"),
+            F("I cuccioli di tigre nascono con gli occhi chiusi", "Vero"),
+          ],
+        ],
+        [
+          "Elefante",
+          "🐘",
+          [
+            [
+              "Quanto dura circa la gravidanza di un’elefantessa?",
+              "22 mesi",
+              "9 mesi",
+              "12 mesi",
+              "36 mesi",
+            ],
+            [
+              "Che cosa sono le zanne?",
+              "Incisivi",
+              "Canini",
+              "Molari",
+              "Corna",
+            ],
+            F(
+              "L’elefante africano ha orecchie più grandi di quello asiatico",
+              "Vero",
+            ),
+            F("Gli elefanti sanno saltare", "Falso"),
+            F("La proboscide ha decine di migliaia di fasci muscolari", "Vero"),
+          ],
+        ],
+        [
+          "Leone",
+          "🦁",
+          [
+            [
+              "Nel branco, chi caccia più spesso?",
+              "Le leonesse",
+              "I maschi adulti",
+              "I cuccioli",
+              "I maschi anziani",
+            ],
+            F("Il ruggito si può sentire a diversi chilometri", "Vero"),
+            F("Di norma sono le femmine ad avere la criniera", "Falso"),
+            F("Esistono leoni selvatici anche in India", "Vero"),
+            F("I leoni dormono solo poche ore al giorno", "Falso"),
+          ],
+        ],
+        [
+          "Delfino",
+          "🐬",
+          [
+            [
+              "Da dove respira il delfino?",
+              "Dallo sfiatatoio",
+              "Dalle branchie",
+              "Dalla pelle",
+              "Dalle pinne",
+            ],
+            [
+              "Come si orienta con i suoni?",
+              "Ecolocalizzazione",
+              "Fotosintesi",
+              "Mimetismo",
+              "Letargo",
+            ],
+            F("Il delfino depone le uova", "Falso"),
+            F("L’orca fa parte della famiglia dei delfini", "Vero"),
+            F("Dorme con metà cervello alla volta", "Vero"),
+          ],
+        ],
+        [
+          "Pinguino",
+          "🐧",
+          [
+            [
+              "Qual è il pinguino più grande?",
+              "Imperatore",
+              "Reale",
+              "Di Adelia",
+              "Africano",
+            ],
+            [
+              "Nel pinguino imperatore, chi cova l’uovo?",
+              "Il maschio",
+              "La femmina",
+              "Il gruppo a turno",
+              "Nessuno",
+            ],
+            F("I pinguini sanno volare", "Falso"),
+            F("I pinguini vivono anche al Polo Nord", "Falso"),
+            F("Una specie vive alle Galápagos, vicino all’equatore", "Vero"),
+          ],
+        ],
+        [
+          "Giraffa",
+          "🦒",
+          [
+            ["Quante vertebre ha nel collo?", "7", "12", "20", "33"],
+            [
+              "Di che colore è soprattutto la sua lingua?",
+              "Scuro, bluastro",
+              "Rosa chiaro",
+              "Verde",
+              "Bianco",
+            ],
+            F("È l’animale terrestre più alto", "Vero"),
+            F("Dorme più di 12 ore al giorno", "Falso"),
+            F("La mamma partorisce in piedi", "Vero"),
+          ],
+        ],
+      ];
+      const animale = (n) => ANI[Math.floor(n / 10)];
+      function question(k, d) {
+        const n = G.n,
+          t = n <= 20 ? 0 : n <= 40 ? 1 : 2;
+        if (k == 4) {
+          const q = animale(n)[2][G.i];
+          return {
+            t: q[0],
+            o: q.length == 3 ? ["Vero", "Falso"] : mix(q.slice(1)),
+            a: q[1],
+          };
+        }
+        if (k == 0 && G.i % 3 == 1) {
+          const l = BAND.filter((b) => !X2.vi["band " + b[0]]);
+          if (l.length) {
+            const b = mix(l)[0];
+            X2.vi["band " + b[0]] = 1;
+            save2();
+            return {
+              t: "Di quale Paese è questa bandiera?",
+              img: bandiera(b),
+              o: mix([
+                b[0],
+                ...altri(
+                  BAND.map((x) => [0, x[0]]),
+                  b[0],
+                ),
+              ]),
+              a: b[0],
+            };
+          }
+        }
+        if (k == 0) {
+          const g = [
+              gen(CAP, (a) => "Qual è la capitale " + DI(a) + "?"),
+              gen(OP, (a) => "Chi è l’autore di “" + a + "”?"),
+              gen(EL, (a) => "Qual è il simbolo chimico: " + a + "?"),
+            ],
+            base = [Q, QM, QH];
+          const q = pesca(
+            [...base[t], ...g.flatMap((x) => terzo(x, t))],
+            [...Q, ...QM, ...QH, ...g.flat()],
+          );
+          return { t: q[0], o: mix(q.slice(1)), a: q[1] };
+        }
+        if (k == 1) {
+          const vf = (lista, f) =>
+            lista.map(([a, b]) => {
+              const vero = Math.random() < 0.5;
+              return [f(a, vero ? b : altri(lista, b)[0]), vero ? "1" : "0", a];
+            });
+          const all = [
+            ...V,
+            ...VM,
+            ...vf(CAP, (a, b) => "La capitale " + DI(a) + " è " + b),
+            ...vf(OP, (a, b) => "“" + a + "” è opera di " + b),
+          ];
+          const id = (q) => (q[2] ? "vf " + q[2] : q[0]);
+          const q = pesca(all.map((x) => [id(x), x]))[1];
+          return {
+            t: q[0],
+            o: ["Vero", "Falso"],
+            a: q[1] == "1" ? "Vero" : "Falso",
+          };
+        }
+        if (k == 3) {
+          const q = pesca(T),
+            y = q[1],
+            passi =
+              y > 1900
+                ? [-12, -7, -3, 3, 7, 12]
+                : y > 1400
+                  ? [-60, -35, -15, 15, 35, 60]
+                  : [-300, -200, -100, 100, 200, 300];
+          const o = mix(
+            passi.map((p) => y + p).filter((x) => x <= 2026 && x !== 0),
+          ).slice(0, 3);
+          return {
+            t: "In che anno? " + q[0],
+            o: mix([y, ...o]).map(anno),
+            a: anno(y),
+          };
+        }
+        const a = pesca(T.map((x) => ["o " + x[0], x]))[1],
+          b = mix(T.filter((x) => x[1] !== a[1]))[0];
+        return {
+          t: "Cosa è successo prima?",
+          o: mix([a[0], b[0]]),
+          a: (a[1] < b[1] ? a : b)[0],
+        };
+      }
+      const serve = (n) => Math.floor((n - 1) / 10) * 18,
+        chiuso = (n) => stelle() < serve(n);
+      function level(n) {
+        if (chiuso(n)) {
+          show(
+            `<h2>🔒 Habitat chiuso</h2><p>Servono ★ ${serve(n)} vinte nei livelli, ne hai ${stelle()}. Rigioca i livelli precedenti per prendere più stelle.</p>`,
+          );
+          btn("Vai al percorso", map, "p");
+          btn("Home", home);
+          return;
+        }
+        const k = n % 10 == 7 ? 4 : n % 5 == 0 ? 3 : (n - 1) % 3;
+        G = {
+          n,
+          k,
+          d: [],
+          i: 0,
+          tot: k == 4 ? 5 : Math.min(5 + Math.floor(n / 10), 10),
+          sec: Math.max(20 - Math.floor(n / 5), 8),
+          ok: 0,
+        };
+        show(
+          `<h2>Livello ${n}</h2><h3>${k == 4 ? animale(n)[1] + " Livello " + animale(n)[0] : names[k]}</h3><p>${G.tot} domande, ${G.sec} secondi ciascuna. Per passare: almeno il 60%.</p>`,
+        );
+        btn("Via!", next, "p");
+        if (n == max && n < 60 && X2.it.salta > 0)
+          btn(`⏭️ Salta livello (${X2.it.salta})`, () => {
+            X2.it.salta--;
+            save2();
+            max = n + 1;
+            save();
+            map();
+          });
+        btn("← Indietro", home);
+      }
+      function next() {
+        if (G.i == G.tot) return end();
+        ask(G.k);
+      }
+      function ask(k) {
+        const q = question(k, G.d);
+        let left = G.sec,
+          done = 0;
+        show(
+          `<p>${G.i + 1}/${G.tot} · Secondi: <b id="s">${left}</b></p><div class="bar"><i id="tb" style="width:100%"></i></div><h2></h2>`,
+        );
+        m.querySelector("h2").textContent = q.t;
+        if (q.img) m.querySelector("h2").insertAdjacentHTML("afterend", q.img);
+        const bs = q.o.map((o) => btn(o, () => answer(o)));
+        let aiuto;
+        if (X2.it.aiuto > 0)
+          aiuto = btn(
+            `💡 ${q.o.length > 2 ? "Togli 2 risposte" : "+10 secondi"} (${X2.it.aiuto})`,
+            () => {
+              if (done) return;
+              X2.it.aiuto--;
+              save2();
+              aiuto.disabled = true;
+              if (q.o.length > 2)
+                mix(bs.filter((b) => b.textContent !== q.a))
+                  .slice(0, 2)
+                  .forEach((b) => (b.disabled = true));
+              else {
+                left += 10;
+                s.textContent = left;
+              }
+            },
+            "p",
+          );
+        function answer(o) {
+          if (done) return;
+          done = 1;
+          clearInterval(tm);
+          if (aiuto) aiuto.disabled = true;
+          const good = o === q.a;
+          bs.forEach((b) => {
+            b.disabled = true;
+            if (b.textContent === q.a) b.className = "ok";
+            else if (b.textContent === o) b.className = "no";
+          });
+          if (good) G.ok++;
+          G.i++;
+          suono(good);
+          btn("Avanti →", next, "p");
+        }
+        tm = setInterval(() => {
+          s.textContent = --left;
+          tb.style.width = Math.min(100, (100 * left) / G.sec) + "%";
+          if (left <= 0) answer(null);
+        }, 1000);
+      }
+      function end() {
+        const r = G.ok / G.tot,
+          st = r == 1 ? 3 : r >= 0.8 ? 2 : r >= 0.6 ? 1 : 0;
+        if (st) {
+          stars[G.n] = Math.max(st, stars[G.n] || 0);
+          max = Math.max(max, Math.min(G.n + 1, 60));
+          save();
+        }
+        show(
+          `<h2>${st ? "Livello superato " + "★".repeat(st) : "Riprova!"}</h2><p>${G.ok} risposte giuste su ${G.tot}</p>`,
+        );
+        if (st) festa();
+        if (st && G.n < 60) btn("Continua il viaggio", map, "p");
+        else btn("Rigioca", () => level(G.n), "p");
+        btn("Home", home);
+      }
+      let X2 = { buy: [0], tema: 0 };
+      try {
+        X2 = JSON.parse(localStorage.sfidaX) || X2;
+      } catch (e) {}
+      const save2 = () => {
+        try {
+          localStorage.sfidaX = JSON.stringify(X2);
+        } catch (e) {}
+      };
+      X2.vi = X2.vi || {};
+      X2.sk = X2.sk || [0];
+      X2.it = X2.it || { salta: 1, aiuto: 3 };
+      X2.sp = X2.sp || 0;
+      const OGG = [
+        ["salta", "⏭️ Salta livello", 60],
+        ["aiuto", "💡 Aiuto", 30],
+      ];
+      X2.s = X2.s || 0;
+      // nome, icona, prezzo, giacca, zaino, maniche dietro, pantaloni, pantaloni davanti, pelle, capelli
+      const SKIN = [
+        ["Esploratore", "🎒", ""],
+        [
+          "Ninja",
+          "🥷",
+          "0,99 €",
+          "#222831",
+          "#b91c1c",
+          "#111418",
+          "#111418",
+          "#222831",
+          "#e3b08a",
+          "#111111",
+        ],
+        [
+          "Robot",
+          "🤖",
+          "0,99 €",
+          "#94a3b8",
+          "#38bdf8",
+          "#64748b",
+          "#475569",
+          "#64748b",
+          "#cbd5e1",
+          "#334155",
+        ],
+        [
+          "Re d’oro",
+          "👑",
+          "1,99 €",
+          "#eab308",
+          "#7e22ce",
+          "#a16207",
+          "#713f12",
+          "#a16207",
+          "#e3b08a",
+          "#facc15",
+        ],
+      ];
+      const ORIG = [
+        "#c2552d",
+        "#5b4a2f",
+        "#8f3d22",
+        "#1d2a44",
+        "#2f4268",
+        "#e3b08a",
+        "#3a2416",
+      ];
+      function veste() {
+        return `<img src="${IMG["skin" + X2.s + ".webp"]}" alt="${SKIN[X2.s][0]}">`;
+      }
+      const TEMI = [
+        ["Notte", 0, "#0b1026,#1c2448,#2a1f3d"],
+        ["Oceano", 30, "#032b43,#0b5d7a,#0a3d52"],
+        ["Foresta", 70, "#0c2a17,#1d5c34,#123b24"],
+        ["Tramonto", 120, "#3b0d3f,#a8325a,#7a3b12"],
+      ];
+      if (!X2.v) {
+        X2.v = 1;
+        X2.sp =
+          (X2.sp || 0) + X2.buy.reduce((a, k) => a + [0, 10, 25, 45][k], 0);
+      }
+      const vesti = () =>
+        (document.body.style.background = `linear-gradient(170deg,${TEMI[X2.tema][2]}) fixed`);
+      const stelle = () => Object.values(stars).reduce((a, b) => a + b, 0);
+      const nv = document.createElement("nav");
+      nv.id = "nv";
+      document.body.append(nv);
+      const TAB = [
+        ["🏠", "Home", home],
+        ["🛒", "Negozio", negozio],
+        ["🏆", "Classifica", classifica],
+        ["👥", "Amici", amici],
+        ["⚙️", "Opzioni", opzioni],
+      ];
+      function tab(a) {
+        nv.hidden = false;
+        nv.innerHTML = "";
+        TAB.forEach(([i, t, f], k) => {
+          const b = document.createElement("button");
+          b.innerHTML = `<b>${i}</b>${t}`;
+          if (k == a) b.className = "on";
+          b.onclick = f;
+          nv.append(b);
+        });
+      }
+      function negozio() {
+        const ho = stelle() - X2.sp + (X2.bonus || 0);
+        show(`<h2>Negozio</h2><p>Hai ★ ${ho} da spendere</p>`);
+        TEMI.forEach(([n, c], k) => {
+          const mio = X2.buy.includes(k);
+          const b = btn(
+            `Sfondo ${n} · ${X2.tema == k ? "in uso" : mio ? "usa" : "★ " + c}`,
+            () => {
+              if (!mio) {
+                X2.buy.push(k);
+                X2.sp += c;
+              }
+              X2.tema = k;
+              save2();
+              vesti();
+              negozio();
+            },
+          );
+          b.disabled = !mio && ho < c;
+        });
+        m.insertAdjacentHTML(
+          "beforeend",
+          "<h3>Oggetti</h3><p>L’aiuto toglie 2 risposte sbagliate nel quiz; negli altri giochi dà 10 secondi in più.</p>",
+        );
+        OGG.forEach(([id, n, c]) => {
+          const agg = () => {
+            X2.it[id]++;
+            save2();
+            const y = scrollY;
+            negozio();
+            scrollTo(0, y);
+          };
+          btn(`${n} (ne hai ${X2.it[id]}) · compra ★ ${c}`, () => {
+            X2.sp += c;
+            agg();
+          }).disabled = ho < c;
+          let ok = 0;
+          const e = btn(`${n} · 0,99 €`, () => {
+            if (!ok) {
+              ok = 1;
+              e.textContent = "Prova gratis: tocca ancora";
+              return;
+            }
+            agg();
+          });
+        });
+        m.insertAdjacentHTML(
+          "beforeend",
+          "<h3>Skin del personaggio</h3><p>Versione di prova: non si paga niente.</p>",
+        );
+        SKIN.forEach(([n, i, p], k) => {
+          const mia = X2.sk.includes(k);
+          let ok = 0;
+          const b = btn(
+            `${n} · ${X2.s == k ? "in uso" : mia ? "usa" : p}`,
+            () => {
+              if (!mia && !ok) {
+                ok = 1;
+                b.textContent = "Prova gratis: tocca ancora";
+                return;
+              }
+              if (!mia) X2.sk.push(k);
+              X2.s = k;
+              save2();
+              const y = scrollY;
+              negozio();
+              scrollTo(0, y);
+            },
+          );
+          b.insertAdjacentHTML(
+            "afterbegin",
+            `<img src="${IMG["skin" + k + ".webp"]}" alt="" style="display:block;height:150px;margin:0 auto 6px">`,
+          );
+        });
+        tab(1);
+      }
+      function classifica() {
+        const l = Object.entries(stars)
+          .sort((a, b) => b[1] - a[1] || b[0] - a[0])
+          .slice(0, 10);
+        show(
+          `<h2>I tuoi record</h2><p>★ ${stelle()} stelle in totale</p>` +
+            (l
+              .map(
+                ([n, s]) =>
+                  `<div class="r"><span>Livello ${n}</span><span>${"★".repeat(s)}</span></div>`,
+              )
+              .join("") || "<p>Supera un livello per comparire qui.</p>"),
+        );
+        tab(2);
+      }
+      function amici() {
+        show(
+          '<h2>Amici</h2><div class="owl">👥</div><p>Sfidatevi sullo stesso telefono: 5 domande a testa.</p>',
+        );
+        btn("⚔️ Sfida 1 contro 1", sfida, "p");
+        tab(3);
+      }
+      function opzioni() {
+        show("<h2>Impostazioni</h2>");
+        let ok = 0;
+        btn(X2.muto ? "🔇 Suoni spenti" : "🔊 Suoni accesi", () => {
+          X2.muto = !X2.muto;
+          save2();
+          opzioni();
+        });
+        const b = btn("Azzera i progressi", () => {
+          if (!ok) {
+            ok = 1;
+            b.textContent = "Sicuro? Tocca ancora";
+            b.className = "no";
+            return;
+          }
+          max = 1;
+          stars = {};
+          pos = 1;
+          X2 = {
+            buy: [0],
+            tema: 0,
+            sk: [0],
+            s: 0,
+            it: { salta: 1, aiuto: 3 },
+            sp: 0,
+          };
+          save2();
+          try {
+            localStorage.sfidaPos = 1;
+          } catch (e) {}
+          vesti();
+          home();
+        });
+        tab(4);
+      }
+      vesti();
+      home();
+
+      if ("serviceWorker" in navigator)
+        navigator.serviceWorker.register("sw.js");
+    </script>
+  </body>
+</html>
